@@ -34,8 +34,8 @@ export async function renderFittedReport(report: ReportV2): Promise<FittedReport
     return { blob, sheets: await sheetsIn(blob), sizes: [1, 1], empty: 0, renders, planned: false };
   };
 
-  // With the First Principles page the report is three separate parts, each ending where it ends.
-  if (report.thinking) return plain({});
+  // With the Your Flow or First Principles page the report is separate parts, each ending where it ends.
+  if (report.thinking || report.flow) return plain({});
 
   try {
     // The height of every row at every size, from one trial render: every row alone on a sheet,

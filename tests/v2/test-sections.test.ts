@@ -5,11 +5,11 @@ import {
 import type { V2Answers } from "../../lib/v2/types";
 
 describe("testSequence", () => {
-  it("is 29 questions for a student who is not asked about studying abroad", () => {
+  it("is 34 questions for a student who is not asked about studying abroad", () => {
     const seq = testSequence({});
-    expect(seq).toHaveLength(29);
+    expect(seq).toHaveLength(34);
     expect(seq.map((s) => s.id)).not.toContain("Q0");
-    expect(new Set(seq.map((s) => s.id)).size).toBe(29);
+    expect(new Set(seq.map((s) => s.id)).size).toBe(34);
   });
 
   it("covers every part, in order, starting and ending with the First Principles questions", () => {
@@ -21,16 +21,16 @@ describe("testSequence", () => {
     expect(seq[seq.length - 1].section).toBe(TEST_SECTIONS.length - 1);
   });
 
-  it("grows to 30 and then 33 when the study-abroad questions open", () => {
+  it("grows to 35 and then 38 when the study-abroad questions open", () => {
     const open: V2Answers = { A7: ["a"], F3: ["a"] };
-    expect(testSequence(open)).toHaveLength(30);
-    expect(testSequence({ ...open, F4: ["b"] })).toHaveLength(33);
-    expect(testSequence({ ...open, F4: ["c"] })).toHaveLength(30);
+    expect(testSequence(open)).toHaveLength(35);
+    expect(testSequence({ ...open, F4: ["b"] })).toHaveLength(38);
+    expect(testSequence({ ...open, F4: ["c"] })).toHaveLength(35);
   });
 
   it("asks the degree question only when told the profile has no field of study", () => {
     const seq = testSequence({}, true);
-    expect(seq).toHaveLength(30);
+    expect(seq).toHaveLength(35);
     expect(seq.find((s) => s.id === "Q0")?.section).toBe(1);
   });
 });
@@ -40,20 +40,20 @@ describe("sectionProgress and opensSection", () => {
 
   it("counts answered questions part by part", () => {
     const parts = sectionProgress(seq, 11); // two starting questions, seven on how you work, two reactions
-    expect(parts.map((p) => p.total)).toEqual([2, 7, 6, 5, 2, 3, 4]);
-    expect(parts.map((p) => p.done)).toEqual([2, 7, 2, 0, 0, 0, 0]);
+    expect(parts.map((p) => p.total)).toEqual([2, 7, 6, 5, 5, 2, 3, 4]);
+    expect(parts.map((p) => p.done)).toEqual([2, 7, 2, 0, 0, 0, 0, 0]);
     expect(parts.reduce((n, p) => n + p.total, 0)).toBe(seq.length);
   });
 
   it("knows the first question of each part", () => {
     const firsts = seq.map((_, i) => i).filter((i) => opensSection(seq, i));
-    expect(firsts).toEqual([0, 2, 9, 15, 20, 22, 25]);
+    expect(firsts).toEqual([0, 2, 9, 15, 20, 25, 27, 30]);
     expect(opensSection(seq, 99)).toBe(false);
   });
 
   it("gives an opening page to only two parts: the start and the halfway turn", () => {
     const withPage = seq.map((_, i) => i).filter((i) => opensWithIntro(seq, i));
-    expect(withPage).toEqual([0, 15]);
+    expect(withPage).toEqual([0, 20]);
     expect(withPage.map((i) => TEST_SECTIONS[seq[i].section].title)).toEqual(["Your starting point", "Pick your world"]);
     expect(opensWithIntro(seq, 99)).toBe(false);
   });

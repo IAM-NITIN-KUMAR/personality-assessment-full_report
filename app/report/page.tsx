@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { buildReport } from "@/lib/report-data";
 import { toV2Answers } from "@/components/v2/assessment-flow";
 import { buildReportV2 } from "@/lib/v2/report";
-import { ANANYA_ANSWERS, ANANYA_NAME } from "@/lib/v2/fixtures";
+import { ANANYA_ANSWERS, ANANYA_FLOW, ANANYA_NAME } from "@/lib/v2/fixtures";
 import { ANANYA_FP } from "@/lib/v2/fp/fixtures";
 import { toFpAnswers } from "@/lib/v2/fp/score";
 import { askedOnly } from "@/lib/v2/fp/steps";
@@ -107,6 +107,8 @@ export default function ReportPage() {
         discipline: isEngMock ? "tech_cs" : profile?.discipline,
         course: isEngMock ? "btech_cse" : profile?.course,
         fp: askedOnly(isMock ? ANANYA_FP : toFpAnswers(answers)),
+        // The flow questions are not in the test yet, so only the preview report carries them.
+        flowAnswers: isMock ? ANANYA_FLOW : undefined,
       }),
     [isMock, isEngMock, profile, v2Answers, answers],
   );

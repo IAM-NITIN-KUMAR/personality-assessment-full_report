@@ -36,7 +36,7 @@ export const REASONS: FpOption[] = [
   { id: "marks", label: "My marks or stream point there" },
   { id: "safety", label: "It seems safe and stable" },
   { id: "interest", label: "I enjoy this kind of work" },
-  { id: "unthought", label: "I haven't really thought about it" },
+  { id: "unthought", label: "I haven't thought about it much yet" },
 ];
 
 export const WORKPLACES: FpOption[] = [
@@ -233,7 +233,7 @@ const A = (id: string) => fpId(`A${id}`);
 
 export const PRE_STEPS: FpStep[] = [
   { kind: "text", id: A("1"), part: "A", category: "Your starting point", prompt: "Right now, which career or field are you leaning towards?", hint: "A job, a field, or just \"I have no idea yet\". Any answer is fine." },
-  { kind: "choice", id: A("2"), part: "A", category: "Your starting point", prompt: "What is the main reason behind the career you are leaning towards?", options: REASONS },
+  { kind: "choice", id: A("2"), part: "A", category: "Your starting point", prompt: "What is the main reason behind the career you are leaning towards?", hint: "Pick the one closest to the truth. Any of these is a fair answer.", options: REASONS },
   { kind: "choice", id: A("3"), part: "A", category: "Your starting point", prompt: "What kind of workplace do you picture yourself in?", options: WORKPLACES },
   { kind: "choice", id: A("4"), part: "A", category: "Your starting point", prompt: "Why that workplace?", options: REASONS },
   { kind: "choice", id: A("5"), part: "A", category: "Your starting point", prompt: "After your current course, what do you plan to do next?", options: NEXT_STEPS },

@@ -40,6 +40,9 @@ import { journeyIntroLead } from "@/lib/v2/journeys/select";
 import { ANIMAL_ART, PUP, PUP_ART } from "@/lib/v2/animal-geometry";
 import { AnimalArt } from "./animal-art";
 import { ThinkingPageView } from "./thinking-page";
+import { FlowPageView } from "./flow-page";
+import { FLOW_FOOTER, weFeelLines } from "@/lib/v2/flow-state";
+import type { FlowChip } from "@/lib/v2/flow-state";
 import { GitaChatSection } from "./gita-chat";
 import { THEME, alpha } from "@/lib/theme";
 
@@ -297,6 +300,21 @@ function HexRadar({ scores }: { scores: Record<RadarDim, number> }) {
   );
 }
 
+const FLOW_CHIP_STYLE: Record<FlowChip, string> = {
+  strong: "bg-electric text-white",
+  some: "bg-electric-tint text-electric",
+  low: "bg-line/50 text-ink-500",
+};
+
+function FlowChipTag({ chip }: { chip?: FlowChip }) {
+  if (!chip) return null;
+  return (
+    <span className={`text-[9px] font-mono font-black px-2 py-0.5 rounded-md uppercase ${FLOW_CHIP_STYLE[chip]}`}>
+      Flow: {chip}
+    </span>
+  );
+}
+
 function MatchCardBig({ card, index }: { card: CareerCard; index: number }) {
   const Icon = getMatchIcon(card.career);
   return (
@@ -309,6 +327,7 @@ function MatchCardBig({ card, index }: { card: CareerCard; index: number }) {
           <span className="text-[9px] font-mono font-black text-electric bg-electric-tint px-2 py-0.5 rounded-md">
             {card.fit}% FIT
           </span>
+          <FlowChipTag chip={card.flow} />
           <div className="size-8 rounded-xl bg-white border border-line flex items-center justify-center text-electric shrink-0 shadow-sm">
             <Icon className="size-5" />
           </div>
@@ -336,9 +355,12 @@ function MatchCardSmall({ card }: { card: CareerCard }) {
         <div className="size-8 rounded-xl bg-white border border-line flex items-center justify-center text-electric shadow-sm">
           <Icon className="size-4" />
         </div>
-        <span className="text-[9px] font-mono font-black text-ink-500 bg-line/50 px-2 py-0.5 rounded-md">
-          {card.fit}% FIT
-        </span>
+        <div className="flex items-center gap-2">
+          <FlowChipTag chip={card.flow} />
+          <span className="text-[9px] font-mono font-black text-ink-500 bg-line/50 px-2 py-0.5 rounded-md">
+            {card.fit}% FIT
+          </span>
+        </div>
       </div>
       <div>
         <h4 className="text-[13.5px] font-extrabold text-ink-700 leading-snug">{card.career}</h4>
@@ -411,7 +433,12 @@ export default function ReportViewV2({ report, onSaveConclusions }: {
 }) {
   const t = report.yourType;
   const isFull = report.state === "full";
-  const totalPages = report.thinking ? 4 : 3;
+  // Pages after the two main ones, in order: Your Flow, then the First Principles page, then the last page.
+  const totalPages = 3 + (report.thinking ? 1 : 0) + (report.flow ? 1 : 0);
+  const flowPageNo = report.flow ? 3 : 0;
+  const thinkingPageNo = report.thinking ? (report.flow ? 4 : 3) : 0;
+  // Your Flow adds one line to We feel, in place of the last of the three.
+  const weFeel = weFeelLines(report.verdicts, report.flow?.weFeel);
 
   const initials = useMemo(() => initialsOf(report.header.name), [report.header.name]);
   const dateStr = useMemo(() => formatDateISO(report.header.date), [report.header.date]);
@@ -434,7 +461,7 @@ export default function ReportViewV2({ report, onSaveConclusions }: {
 
   const heroCopy = isFull && t.kind === "explorer" ? t.copy : MORE_SIGNAL_FALLBACK_COPY;
 
-  const steps = [report.nextSteps.counselling, report.nextSteps.exposure, report.nextSteps.conversation];
+  const steps = [report.nextSteps.counselling, report.nextSteps.exposure, report.nextSteps.conversation, ...(report.nextSteps.flow ? [report.nextSteps.flow] : [])];
   // Tips and steps sit side by side, sharing the width by how much each says. When one says more
   // than twice the other, no split evens them out, so each takes the full width with its lines in a row.
   const tipShare = columnShare(report.growthTips, steps);
@@ -749,7 +776,21 @@ export default function ReportViewV2({ report, onSaveConclusions }: {
         )}
       </motion.div>
 
-      {/* PAGE 3: First Principles thinking page (only once the module is answered) */}
+      {/* PAGE 3: Your Flow (only once the flow questions are answered) */}
+      {report.flow && (
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="bg-white border border-line rounded-[24px] shadow-2xl p-4 sm:p-8 md:p-12 text-ink relative overflow-hidden"
+        >
+          <PageTag n={flowPageNo} total={totalPages} />
+          <FlowPageView f={report.flow} />
+        </motion.div>
+      )}
+
+      {/* First Principles thinking page (only once the module is answered) */}
       {report.thinking && (
         <motion.div
           initial={{ opacity: 0, y: 15 }}
@@ -758,7 +799,7 @@ export default function ReportViewV2({ report, onSaveConclusions }: {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white border border-line rounded-[24px] shadow-2xl p-4 sm:p-8 md:p-12 text-ink relative overflow-hidden"
         >
-          <PageTag n={3} total={totalPages} />
+          <PageTag n={thinkingPageNo} total={totalPages} />
           <ThinkingPageView t={report.thinking} onSaveConclusions={onSaveConclusions} />
         </motion.div>
       )}
@@ -773,13 +814,16 @@ export default function ReportViewV2({ report, onSaveConclusions }: {
       >
         <PageTag n={totalPages} total={totalPages} />
 
-        {report.verdicts.length > 0 && (
+        {weFeel.length > 0 && (
           <section className={`py-6 ${PAGE_FIRST} border-b border-line/50 space-y-4`}>
             <SectionHeader icon={Lightbulb}>WE FEEL</SectionHeader>
             {/* As many columns as there are lines, so two lines fill the row instead of leaving a third empty. */}
-            <div className={`grid gap-4 ${COLS_SM[Math.min(report.verdicts.length, 3)]}`}>
-              {report.verdicts.slice(0, 3).map((v) => (
-                <div key={v.id} className="rounded-[14px] p-4 border border-line/50 bg-surface-subtle/60 space-y-2">
+            <div className={`grid gap-4 ${COLS_SM[Math.min(weFeel.length, 3)]}`}>
+              {weFeel.slice(0, 3).map((v) => (
+                <div
+                  key={v.id}
+                  className={`rounded-[14px] p-4 space-y-2 ${v.flow ? "border-2 border-electric bg-electric-tint/50" : "border border-line/50 bg-surface-subtle/60"}`}
+                >
                   <Quote className="size-4 text-electric/40" />
                   <p className="text-[12.5px] text-ink-600 leading-relaxed italic">{v.line}</p>
                 </div>
@@ -838,7 +882,7 @@ export default function ReportViewV2({ report, onSaveConclusions }: {
           {report.nextSteps.abroad && (
             <div className="flex gap-3.5 items-start rounded-xl border border-electric/20 bg-electric-tint/60 p-3 sm:px-4">
               <span className="size-5 rounded-full bg-electric text-white font-mono text-[10.5px] font-black flex items-center justify-center shrink-0 mt-0.5">
-                4
+                {steps.length + 1}
               </span>
               <p className="text-[13.5px] text-ink-700 font-medium leading-relaxed">{report.nextSteps.abroad}</p>
             </div>
@@ -859,7 +903,7 @@ export default function ReportViewV2({ report, onSaveConclusions }: {
           </div>
           <p className="text-[11.5px] text-ink-400 leading-relaxed text-center sm:text-right max-w-md">
             This report reflects what your answers showed about approach and preference. It does not measure
-            ability, and no single question decided any line above. · Secure Steps
+            ability, and no single question decided any line above.{report.flow ? ` ${FLOW_FOOTER}` : ""} · Secure Steps
           </p>
         </footer>
       </motion.div>

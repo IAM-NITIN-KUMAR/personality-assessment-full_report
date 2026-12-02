@@ -23,6 +23,7 @@ const ALL_V2_IDS: ScreenId[] = [
   "B1", "B2", "B3", "B4", "B5", "B6",
   "C1", "C2", "C3", "C4", "C5", "D1", "D2",
   "E1", "E2", "E3", "F1", "F2", "F3", "F4", "F5a", "F5b", "F5c",
+  "FL1", "FL2", "FL3", "FL4", "FL5",
 ];
 
 export function toV2Answers(answers: Record<string, Answer>): V2Answers {

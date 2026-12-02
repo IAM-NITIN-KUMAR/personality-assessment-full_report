@@ -1,6 +1,6 @@
 {
   "question_set_id": "ug_career_assessment",
-  "title": "Career Assessment — UG (Undergraduate) Students",
+  "title": "Career Assessment: UG (Undergraduate) Students",
   "total_questions_max": 25,
   "total_questions_min": 20,
   "flow_order": [
@@ -177,7 +177,7 @@
         },
         {
           "id": "Q19",
-          "text": "When a big career decision is in front of you — an offer, a course, a city — how do you actually decide?",
+          "text": "When a big career decision is in front of you (an offer, a course, a city), how do you actually decide?",
           "options": [
             {
               "key": "a",
@@ -243,7 +243,7 @@
             },
             {
               "key": "d",
-              "text": "In constant interaction — meetings, clients, and group discussions"
+              "text": "In constant interaction: meetings, clients, and group discussions"
             }
           ]
         },
@@ -373,19 +373,19 @@
           "options": [
             {
               "key": "a",
-              "text": "Very clearly — I know the specific role and the kind of organisations I am targeting"
+              "text": "Very clearly: I know the specific role and the kind of organisations I am targeting"
             },
             {
               "key": "b",
-              "text": "Fairly clearly — I know the field I want, but not the exact role within it"
+              "text": "Fairly clearly: I know the field I want, but not the exact role within it"
             },
             {
               "key": "c",
-              "text": "Broadly — I am still weighing two or three quite different directions"
+              "text": "Broadly: I am still weighing two or three quite different directions"
             },
             {
               "key": "d",
-              "text": "Not yet — I am still exploring what would suit me"
+              "text": "Not yet: I am still exploring what would suit me"
             }
           ]
         },
@@ -395,19 +395,19 @@
           "options": [
             {
               "key": "a",
-              "text": "Substantial — an internship or real industry/client work in the field"
+              "text": "Substantial: an internship or real industry/client work in the field"
             },
             {
               "key": "b",
-              "text": "Moderate — academic projects, competitions, or volunteering related to it"
+              "text": "Moderate: academic projects, competitions, or volunteering related to it"
             },
             {
               "key": "c",
-              "text": "Limited — online courses or self-study only"
+              "text": "Limited: online courses or self-study only"
             },
             {
               "key": "d",
-              "text": "None yet — I have not had the chance to try it"
+              "text": "None yet: I have not had the chance to try it"
             }
           ]
         },
@@ -417,19 +417,19 @@
           "options": [
             {
               "key": "a",
-              "text": "A lot — my resume or profile is ready and I have begun applications or test preparation"
+              "text": "A lot: my resume or profile is ready and I have begun applications or test preparation"
             },
             {
               "key": "b",
-              "text": "A fair amount — I have researched specific roles, exams, or universities in detail"
+              "text": "A fair amount: I have researched specific roles, exams, or universities in detail"
             },
             {
               "key": "c",
-              "text": "A little — occasional reading and conversations, nothing concrete yet"
+              "text": "A little: occasional reading and conversations, nothing concrete yet"
             },
             {
               "key": "d",
-              "text": "None so far — I have not started preparing"
+              "text": "None so far: I have not started preparing"
             }
           ]
         },
@@ -470,15 +470,15 @@
         "options": [
           {
             "key": "a",
-            "text": "Higher studies — a Masters or further specialisation"
+            "text": "Higher studies: a Masters or further specialisation"
           },
           {
             "key": "b",
-            "text": "Starting work — a corporate job or full-time role"
+            "text": "Starting work: a corporate job or full-time role"
           },
           {
             "key": "c",
-            "text": "Not decided yet — still weighing my options"
+            "text": "Not decided yet: still weighing my options"
           }
         ],
         "branching_logic": {
@@ -599,7 +599,7 @@
             "options": [
               {
                 "key": "a",
-                "text": "Self or family funded — resources largely in place"
+                "text": "Self or family funded: resources largely in place"
               },
               {
                 "key": "b",

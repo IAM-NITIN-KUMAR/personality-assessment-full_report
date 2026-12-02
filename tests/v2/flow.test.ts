@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { showAbroad } from "../../lib/v2/gate";
 import { screenOrder, getScreen, nextScreenId, chosenDomain, degreeOf } from "../../lib/v2/flow";
+import { D_STATEMENTS } from "../../lib/v2/question-bank";
 import type { V2Answers } from "../../lib/v2/types";
 
 const ananya: V2Answers = {
@@ -14,6 +15,9 @@ const ananya: V2Answers = {
   F1: ["b"], F2: ["a"], F3: ["a"],
   F4: ["b"], F5a: ["b", "c"], F5b: ["b"], F5c: ["b"],
 };
+
+/** The five flow answers, which the test now asks before Pick your world. */
+const flowDone: V2Answers = { FL1: ["b"], FL2: ["a"], FL3: ["e"], FL4: ["a"], FL5: ["a"] };
 
 describe("abroad gate", () => {
   it("passes for F3 higher/undecided AND A7 global/conditional", () => {
@@ -55,10 +59,10 @@ describe("flow engine", () => {
   it("materialises C1 with her four domain cards", () => {
     const c1 = getScreen("C1", ananya);
     const labels = c1.options.map((o) => o.label);
-    expect(labels[0]).toMatch(/^Technology & Data — /);
-    expect(labels[1]).toMatch(/^Finance & Capital — /);
-    expect(labels[2]).toMatch(/^Business & Management — /);
-    expect(labels[3]).toMatch(/^Entrepreneurship & Product — /);
+    expect(labels[0]).toMatch(/^Technology & Data: /);
+    expect(labels[1]).toMatch(/^Finance & Capital: /);
+    expect(labels[2]).toMatch(/^Business & Management: /);
+    expect(labels[3]).toMatch(/^Entrepreneurship & Product: /);
   });
 
   it("materialises C2 from the chosen branch", () => {
@@ -76,13 +80,43 @@ describe("flow engine", () => {
     expect(d2.prompt).toContain("Would you actually do that?");
   });
 
-  it("F4 quotes the A7=c answer back", () => {
-    expect(getScreen("F4", ananya).prompt).toContain("exceptional opportunity");
+  it("F4 asks one neutral question whatever A7 said, so it does not push for consistency", () => {
+    const prompts = (["a", "b", "c", "d"] as const).map((k) => getScreen("F4", { ...ananya, A7: [k] }).prompt);
+    expect(new Set(prompts).size).toBe(1);
+    expect(prompts[0]).toBe("Would you consider studying abroad?");
   });
 
   it("walks to the first unanswered screen and completes", () => {
     expect(nextScreenId({})).toBe("Q0");
-    expect(nextScreenId({ ...ananya, F5c: undefined })).toBe("F5c");
-    expect(nextScreenId(ananya)).toBeNull();
+    expect(nextScreenId({ ...ananya, F5c: undefined, ...flowDone })).toBe("F5c");
+    expect(nextScreenId({ ...ananya, ...flowDone })).toBeNull();
+  });
+
+  it("asks the five flow questions after the reactions and before Pick your world", () => {
+    const order = screenOrder(ananya);
+    expect(order.slice(order.indexOf("B6"), order.indexOf("C1") + 1)).toEqual(["B6", "FL1", "FL2", "FL3", "FL4", "FL5", "C1"]);
+    expect(nextScreenId(ananya)).toBe("FL1");
+  });
+
+  it("words FL2 and FL4 for a student with no recent flow (FL1 = g)", () => {
+    expect(getScreen("FL2", { ...ananya, FL1: ["b"] }).prompt).toBe("When time disappears, which of these is most true?");
+    expect(getScreen("FL2", { ...ananya, FL1: ["g"] }).prompt).toBe("Picture time disappearing. Which of these would be most true?");
+    expect(getScreen("FL4", { ...ananya, FL1: ["b"] }).prompt).toMatch(/that activity over the last few months/);
+    expect(getScreen("FL4", { ...ananya, FL1: ["g"] }).prompt).toMatch(/subject you enjoy most or find easiest/);
+    expect(getScreen("FL3", ananya).options).toHaveLength(6);
+    expect(getScreen("FL4", ananya).options.map((o) => o.label)).toEqual(getScreen("FL3", ananya).options.map((o) => o.label));
+    expect(getScreen("FL1", ananya).options).toHaveLength(7);
+  });
+
+  it("has no em dash in any question or option the student sees", () => {
+    const ids = screenOrder({ ...ananya, ...flowDone });
+    for (const id of ids) {
+      const sc = getScreen(id, { ...ananya, ...flowDone });
+      for (const text of [sc.prompt, sc.hint ?? "", ...sc.options.map((o) => o.label)]) expect(text).not.toContain("—");
+    }
+    for (const role of Object.values(D_STATEMENTS)) {
+      expect(role.cost).not.toContain("—");
+      expect(role.grind).not.toContain("—");
+    }
   });
 });

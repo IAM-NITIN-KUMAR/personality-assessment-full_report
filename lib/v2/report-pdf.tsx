@@ -7,6 +7,8 @@ import type { Journey } from "./journeys/data";
 import { journeyIntroLead } from "./journeys/select";
 import { ANIMAL_ART, PUP, PUP_ART } from "./animal-geometry";
 import { ThinkingPdfPage } from "./fp/thinking-pdf";
+import { FlowPdfPage } from "./flow-pdf";
+import { FLOW_FOOTER, weFeelLines } from "./flow-state";
 import { THEME } from "../theme";
 
 // ---------------------------------------------------------------------------
@@ -312,6 +314,10 @@ const RAW = StyleSheet.create({
     paddingTop: 3,
   },
   matchFitBadge: { fontSize: 7.5, fontFamily: MONO_BOLD, color: ACCENT, backgroundColor: CHIP_BG, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
+  matchFlowBadge: { fontSize: 7.5, fontFamily: MONO_BOLD, color: "#ffffff", backgroundColor: ACCENT, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
+  matchFlowBadgeSoft: { fontSize: 7.5, fontFamily: MONO_BOLD, color: ACCENT, backgroundColor: CHIP_BG, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
+  matchFlowBadgeLow: { fontSize: 7.5, fontFamily: MONO_BOLD, color: INK_400, backgroundColor: LINE_SUBTLE, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
+  verdictCardFlow: { flex: 1, borderRadius: 10, borderWidth: 1.5, borderColor: ACCENT, backgroundColor: CHIP_BG, padding: 9 },
   matchFitBadgeMuted: { fontSize: 7.5, fontFamily: MONO_BOLD, color: INK_400, backgroundColor: LINE_SUBTLE, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
   matchTagBadge: { fontSize: 6.5, fontFamily: MONO_BOLD, color: ACCENT, borderWidth: 1, borderColor: LINE, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
   matchTitle: { fontSize: 10.5, fontFamily: SANS_BOLD, color: INK_700, marginBottom: 5 },
@@ -660,6 +666,12 @@ function Trait({ c }: { c: Strength }) {
   return <TraitScale heading={c.heading} sentence={c.sentence} left={sides.left} right={sides.right} />;
 }
 
+function FlowBadge({ chip }: { chip?: "strong" | "some" | "low" }) {
+  const { s } = useLook();
+  if (!chip) return null;
+  return <Text style={chip === "strong" ? s.matchFlowBadge : chip === "some" ? s.matchFlowBadgeSoft : s.matchFlowBadgeLow}>FLOW: {chip.toUpperCase()}</Text>;
+}
+
 function MatchCardBig({ card, index }: { card: CareerCard; index: number }) {
   const { s } = useLook();
   return (
@@ -668,6 +680,7 @@ function MatchCardBig({ card, index }: { card: CareerCard; index: number }) {
         <Text style={s.matchIndexBadge}>{index + 1}</Text>
         <View style={s.matchBadges}>
           <Text style={s.matchFitBadge}>{card.fit}% FIT</Text>
+          <FlowBadge chip={card.flow} />
           <Text style={s.matchTagBadge}>{matchTag(card.career)}</Text>
         </View>
       </View>
@@ -688,7 +701,10 @@ function MatchCardSmall({ card }: { card: CareerCard }) {
     <View style={s.matchCardSmall}>
       <View style={s.matchTopRow}>
         <Text style={s.matchTagBadge}>{matchTag(card.career)}</Text>
-        <Text style={s.matchFitBadgeMuted}>{card.fit}% FIT</Text>
+        <View style={s.matchBadges}>
+          <FlowBadge chip={card.flow} />
+          <Text style={s.matchFitBadgeMuted}>{card.fit}% FIT</Text>
+        </View>
       </View>
       <Text style={s.matchTitle}>{card.career}</Text>
       <Text style={s.matchWhat}>{card.whatLine}</Text>
@@ -1030,11 +1046,12 @@ function rowsOf(report: ReportV2, size: number): { opening: Row[]; closing: Row[
   }
 
   // As many columns as there are lines.
-  if (report.verdicts.length > 0) {
+  const feel = weFeelLines(report.verdicts, report.flow?.weFeel);
+  if (feel.length > 0) {
     add(closing, "WE FEEL", [
       <View key="feel" style={s.row}>
-        {report.verdicts.slice(0, 3).map((v) => (
-          <View key={v.id} style={s.verdictCard}>
+        {feel.map((v) => (
+          <View key={v.id} style={v.flow ? s.verdictCardFlow : s.verdictCard}>
             <Text style={s.verdictText}>{v.line}</Text>
           </View>
         ))}
@@ -1045,7 +1062,7 @@ function rowsOf(report: ReportV2, size: number): { opening: Row[]; closing: Row[
   // Tips and steps sit side by side, sharing the width by how much each says. When one says more
   // than twice the other, no split evens them out, so each takes the full width with its lines in a
   // row. With no tips, the steps take the full width.
-  const steps = [report.nextSteps.counselling, report.nextSteps.exposure, report.nextSteps.conversation];
+  const steps = [report.nextSteps.counselling, report.nextSteps.exposure, report.nextSteps.conversation, ...(report.nextSteps.flow ? [report.nextSteps.flow] : [])];
   const tipShare = columnShare(report.growthTips, steps);
   const listsStacked = tipShare < 0.5 || tipShare > 2;
   const lines = listsStacked ? s.listRow : s.listLines;
@@ -1091,7 +1108,7 @@ function rowsOf(report: ReportV2, size: number): { opening: Row[]; closing: Row[
   if (report.nextSteps.abroad) {
     add(closing, null, [
       <View key="abroad" style={s.abroadRow}>
-        <Text style={s.abroadBadge}>4</Text>
+        <Text style={s.abroadBadge}>{steps.length + 1}</Text>
         <Text style={s.abroadText}>{report.nextSteps.abroad}</Text>
       </View>,
     ]);
@@ -1108,7 +1125,7 @@ function rowsOf(report: ReportV2, size: number): { opening: Row[]; closing: Row[
           <Text style={s.footerBrand}>SecureSteps</Text>
           <Text style={s.footerDisclaimer}>
             This report reflects what your answers showed about approach and preference. It does not measure ability,
-            and no single question decided any line above. · Secure Steps
+            and no single question decided any line above.{report.flow ? ` ${FLOW_FOOTER}` : ""} · Secure Steps
           </Text>
         </View>
       </>
@@ -1194,11 +1211,12 @@ export default function ReportPdfV2({ report, scale = 1, sizes, spread = false, 
 
   return (
     <Document title={`${report.header.assessmentName} — ${report.header.name}`}>
-      {report.thinking ? (
-        // With the First Principles page the report keeps three parts, that page in the middle.
+      {report.thinking || report.flow ? (
+        // With the Your Flow or First Principles page the report keeps separate parts, those pages in the middle.
         <>
           {sheetOf(0, count.opening.length)}
-          <ThinkingPdfPage t={report.thinking} tag={<PageTag />} />
+          {report.flow ? <FlowPdfPage f={report.flow} tag={<PageTag />} /> : null}
+          {report.thinking ? <ThinkingPdfPage t={report.thinking} tag={<PageTag />} /> : null}
           {sheetOf(count.opening.length, count.closing.length)}
         </>
       ) : (

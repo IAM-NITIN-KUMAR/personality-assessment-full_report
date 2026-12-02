@@ -4,6 +4,7 @@
 import type { Journey } from "./journeys/data";
 import type { ThinkingPage } from "./fp/thinking";
 import type { StartingPoint } from "./fp/score";
+import type { FlowChip, FlowReport } from "./flow-state";
 
 export type Degree = "engineering" | "commerce" | "science" | "arts" | "other";
 
@@ -77,7 +78,8 @@ export const VALUE_BY_KEY: Record<"a" | "b" | "c" | "d" | "e" | "f", ValueId> = 
   a: "meaning", b: "mastery", c: "freedom", d: "relationships", e: "health", f: "money",
 };
 
-export type OptionKey = "a" | "b" | "c" | "d" | "e" | "f";
+/** "g" is only used by FL1 ("I can't remember"); every other question stops at f. */
+export type OptionKey = "a" | "b" | "c" | "d" | "e" | "f" | "g";
 
 export type BItem = "B1" | "B2" | "B3" | "B4" | "B5" | "B6";
 
@@ -89,7 +91,8 @@ export type ScreenId =
   | "D1" | "D2"
   | "E1" | "E2" | "E3"
   | "F1" | "F2" | "F3" | "F4"
-  | "F5a" | "F5b" | "F5c";
+  | "F5a" | "F5b" | "F5c"
+  | "FL1" | "FL2" | "FL3" | "FL4" | "FL5";
 
 /** Answers keyed by screen id. Single-select screens store one key; F5a (countries) stores many. */
 export type V2Answers = Partial<Record<ScreenId, OptionKey[]>>;
@@ -142,6 +145,8 @@ export interface CareerCard {
   whatLine: string;
   nextStep: string;
   honestyLine?: string; // card 1 only, when conf_total <= -2
+  /** How much of the student's flow zone this career holds. Only with the Your Flow answers; never changes `fit`. */
+  flow?: FlowChip;
 }
 
 export type FlagId =
@@ -180,7 +185,7 @@ export interface ReportV2 {
   cards: CareerCard[] | null;
   verdicts: Verdict[];
   growthTips: string[];
-  nextSteps: { counselling: string; exposure: string; conversation: string; abroad?: string };
+  nextSteps: { counselling: string; exposure: string; conversation: string; /** From Your Flow. */ flow?: string; abroad?: string };
   flags: FiredFlag[];
   /** For the report body: winning role + co-candidate if any. */
   role: { winner: RoleId; coCandidate: RoleId | null; confTotal: number; confBand: "confirmed" | "provisional" | "mismatch" } | null;
@@ -191,4 +196,6 @@ export interface ReportV2 {
   thinking: ThinkingPage | null;
   /** The three starting-point answers in plain words. null when none were given. */
   startingPoint?: StartingPoint | null;
+  /** "Your flow" page and its edits. null until FL1-FL5 are answered. */
+  flow?: FlowReport | null;
 }

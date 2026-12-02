@@ -15,7 +15,7 @@ import {
 import { AnimatedGradient } from "@/components/ui/animated-gradient";
 import { THEME, alpha, CTA_GRADIENT } from "@/lib/theme";
 
-const ANCHORS_COUNT = 29;
+const ANCHORS_COUNT = 34;
 
 
 export default function LandingPage() {

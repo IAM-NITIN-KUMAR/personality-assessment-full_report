@@ -1,6 +1,6 @@
 {
   "question_set_id": "10th_12th_career_assessment",
-  "title": "Career Assessment — 10th / 12th Students",
+  "title": "Career Assessment: 10th / 12th Students",
   "total_questions_max": 25,
   "total_questions_min": 20,
   "flow_order": [
@@ -171,7 +171,7 @@
             },
             {
               "key": "d",
-              "text": "I thrive — pressure motivates me"
+              "text": "I thrive. Pressure motivates me"
             }
           ]
         }
@@ -205,33 +205,33 @@
         },
         {
           "id": "Q16",
-          "text": "After a full day of group activities — classes, team practice, events — how do you usually feel?",
+          "text": "After a full day of group activities (classes, team practice, events), how do you usually feel?",
           "options": [
             {
               "key": "a",
-              "text": "Energised — I would happily continue with more people time"
+              "text": "Energised: I would happily continue with more people time"
             },
             {
               "key": "b",
-              "text": "Positive — I enjoy people, balanced with some quiet time"
+              "text": "Positive: I enjoy people, balanced with some quiet time"
             },
             {
               "key": "c",
-              "text": "A little tired — I need some quiet time before doing more"
+              "text": "A little tired: I need some quiet time before doing more"
             },
             {
               "key": "d",
-              "text": "Drained — I recharge best completely on my own"
+              "text": "Drained: I recharge best completely on my own"
             }
           ]
         },
         {
           "id": "Q17",
-          "text": "Suppose you had two career options — one secure and predictable, the other uncertain but with a much bigger upside. Which way would you lean?",
+          "text": "Suppose you had two career options: one secure and predictable, the other uncertain but with a much bigger upside. Which way would you lean?",
           "options": [
             {
               "key": "a",
-              "text": "I would take the bold option — a big opportunity is worth the uncertainty"
+              "text": "I would take the bold option. A big opportunity is worth the uncertainty"
             },
             {
               "key": "b",
@@ -243,7 +243,7 @@
             },
             {
               "key": "d",
-              "text": "I would choose the secure path — stability matters most to me"
+              "text": "I would choose the secure path. Stability matters most to me"
             }
           ]
         },
@@ -395,7 +395,7 @@
           "options": [
             {
               "key": "a",
-              "text": "We agree — my family supports the path I want"
+              "text": "We agree. My family supports the path I want"
             },
             {
               "key": "b",
@@ -466,7 +466,7 @@
         "options": [
           {
             "key": "a",
-            "text": "I plan to study further — a degree or professional course, in India or abroad"
+            "text": "I plan to study further: a degree or professional course, in India or abroad"
           },
           {
             "key": "b",
@@ -524,7 +524,7 @@
               },
               {
                 "key": "b",
-                "text": "Affordability — tuition costs and scholarship availability"
+                "text": "Affordability: tuition costs and scholarship availability"
               },
               {
                 "key": "c",
@@ -577,15 +577,15 @@
               },
               {
                 "key": "b",
-                "text": "In 1 to 2 years — right after Class 12"
+                "text": "In 1 to 2 years: right after Class 12"
               },
               {
                 "key": "c",
-                "text": "In 2 to 3 years — possibly after starting a degree in India"
+                "text": "In 2 to 3 years: possibly after starting a degree in India"
               },
               {
                 "key": "d",
-                "text": "No fixed timeline yet — still exploring"
+                "text": "No fixed timeline yet: still exploring"
               }
             ]
           },
@@ -595,7 +595,7 @@
             "options": [
               {
                 "key": "a",
-                "text": "Fully family-funded — finances are already planned"
+                "text": "Fully family-funded: finances are already planned"
               },
               {
                 "key": "b",

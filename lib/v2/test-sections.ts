@@ -15,6 +15,7 @@ export const TEST_SECTIONS: TestSection[] = [
   { title: "Your starting point", about: "Where your head is right now, before the test nudges it." },
   { title: "How you work", about: "Everyday situations. Pick what you would really do, not what sounds best." },
   { title: "React honestly", about: "Six real work problems. Go with your first reaction." },
+  { title: "Your flow", about: "When does time disappear for you? Answer for the last few months, not for the person you want to be." },
   { title: "Pick your world", about: "Choose one world of work to look inside, then make four quick choices within it." },
   { title: "The real cost", about: "Every path has a price. Two honest checks on the one you are leaning towards." },
   { title: "Roots", about: "What matters most to you, and how decisions get made at home." },
@@ -22,7 +23,14 @@ export const TEST_SECTIONS: TestSection[] = [
 ];
 
 /** Core question ids start with the letter of their block (A1, B3, F5a); each block is one part. */
-const SECTION_BY_LETTER: Record<string, number> = { Q: 1, A: 1, B: 2, C: 3, D: 4, E: 5, F: 6 };
+const SECTION_BY_LETTER: Record<string, number> = { Q: 1, A: 1, B: 2, C: 4, D: 5, E: 6, F: 7 };
+/** The flow questions (FL1 to FL5) start with F too, so they are told apart by their two letters. */
+const FLOW_SECTION = 3;
+
+function sectionOf(id: string): number {
+  if (/^FL\d$/.test(id)) return FLOW_SECTION;
+  return SECTION_BY_LETTER[id[0]] ?? TEST_SECTIONS.length - 1;
+}
 
 export interface SequenceItem {
   /** The id the answer is stored under. */
@@ -41,7 +49,7 @@ export function testSequence(answers: V2Answers, askDegree = false): SequenceIte
     ...screenOrder(answers)
       // Q0 (the degree) is seeded from registration; it is asked only when the profile has no field of study.
       .filter((id) => id !== "Q0" || askDegree)
-      .map((id) => ({ id, section: SECTION_BY_LETTER[id[0]] ?? TEST_SECTIONS.length - 1 })),
+      .map((id) => ({ id, section: sectionOf(id) })),
     // The closing question belongs with the last part rather than standing alone.
     ...POST_PAGES.map((p) => ({ id: p.id, section: TEST_SECTIONS.length - 1 })),
   ];
@@ -73,7 +81,7 @@ export function opensSection(sequence: SequenceItem[], index: number): boolean {
  * The parts that open with a page of their own. Only two do, so the test is not broken up at
  * every part: the start, and "Pick your world", which falls halfway and is answered differently.
  */
-export const INTRO_SECTIONS: readonly number[] = [0, 3];
+export const INTRO_SECTIONS: readonly number[] = [0, 4];
 
 /** True when the question at `index` opens a part that has an opening page. */
 export function opensWithIntro(sequence: SequenceItem[], index: number): boolean {

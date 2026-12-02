@@ -94,12 +94,12 @@ describe("environment and gap", () => {
 });
 
 describe("step flow", () => {
-  it("the whole test is 29 questions: 3 from the module around the 26 scored ones", () => {
+  it("the whole test is 34 questions: 3 from the module, 5 on flow, around the 26 scored ones", () => {
     expect(PRE_PAGES.map((p) => p.id)).toEqual([fpId("A2"), fpId("A3")]);
     expect(POST_PAGES.map((p) => p.id)).toEqual([fpId("C3.gap")]);
     expect(FP_PAGE_COUNT).toBe(3);
     const core = screenOrder({}).filter((id) => id !== "Q0");
-    expect(FP_PAGE_COUNT + core.length).toBe(29);
+    expect(FP_PAGE_COUNT + core.length).toBe(34);
   });
   it("every module question that is asked has worded answers: no 1-to-5 scale, no typing", () => {
     for (const p of [...PRE_PAGES, ...POST_PAGES]) {

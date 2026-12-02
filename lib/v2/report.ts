@@ -11,7 +11,11 @@ import { chosenDomain, degreeOf } from "./flow";
 import { showAbroad } from "./gate";
 import { selectJourneys } from "./journeys/select";
 import { buildThinking } from "./fp/thinking";
-import { startingPoint } from "./fp/score";
+import { many, startingPoint } from "./fp/score";
+import { fpId } from "./fp/bank";
+import { CATALOG } from "./careers/catalog";
+import { buildFlow, flowAnswered, flowChip, flowFromAnswers } from "./flow-state";
+import type { FlowAnswers } from "./flow-state";
 import type { FpAnswers } from "./fp/score";
 import type { Discipline } from "../course-catalog";
 import { ROLE_LABELS, VALUE_BY_KEY, VALUE_LABELS } from "./types";
@@ -91,8 +95,12 @@ export function buildReportV2(input: {
   discipline?: Discipline; course?: string;
   /** First Principles module answers (keys prefixed `fp.`). Optional so existing callers keep working. */
   fp?: FpAnswers;
+  /** "Your flow" answers (FL1-FL5). Optional so existing callers keep working; no flow page without them. */
+  flowAnswers?: FlowAnswers;
 }): ReportV2 {
   const { name, email = "", dateISO, answers, discipline, course, fp } = input;
+  // Flow answers come from the test itself (FL1 to FL5); a caller can still pass its own, as the preview report does.
+  const flowAnswers = input.flowAnswers ?? flowFromAnswers(answers);
   const degree = degreeOf(answers) ?? "other";
   const radar = computeRadar(answers);
   const sliders = computeSliders(answers);
@@ -116,6 +124,23 @@ export function buildReportV2(input: {
       })
     : null;
 
+  // Your Flow. Needs a full report (a top career to set the flow zone against), like the cards.
+  const flow = !moreSignal && cards && flowAnswered(flowAnswers)
+    ? buildFlow({
+        answers: flowAnswers,
+        radar,
+        structure: sliders.structure,
+        pathDims: CATALOG[cards[0].role].dims,
+        gaps: fp ? many(fp, fpId("C3.gap")) : undefined,
+      })
+    : null;
+  const flowCards = flow
+    ? cards!.map((c) => {
+        const chip = flow.zone ? flowChip(flow.zone.dim, CATALOG[c.role].dims) : null;
+        return chip ? { ...c, flow: chip } : c;
+      })
+    : cards;
+
   const journeys = !moreSignal && role
     ? selectJourneys({ degree, discipline, course, winner: role.winner, coCandidate: role.coCandidate })
     : [];
@@ -129,6 +154,7 @@ export function buildReportV2(input: {
     winner: role?.winner ?? null, confBand: band, archetype, defaultPathFlag,
   });
   const growthTips = flags.length > 0 ? flags.map((f) => f.tip) : [...UNIVERSAL_TIPS];
+  if (flow?.growthTip) growthTips.push(flow.growthTip);
 
   const family = ["c", "d"].includes(answers.E3?.[0] ?? "");
   const roleLabel = role ? ROLE_LABELS[role.winner] : "your top field";
@@ -167,15 +193,16 @@ export function buildReportV2(input: {
     yourType: archetype,
     coreStrengths: coreStrengths(sliders),
     radar,
-    cards,
+    cards: flowCards,
     verdicts,
     growthTips,
-    nextSteps: { counselling, exposure, conversation, ...(abroad ? { abroad } : {}) },
+    nextSteps: { counselling, exposure, conversation, ...(flow?.nextStep ? { flow: flow.nextStep } : {}), ...(abroad ? { abroad } : {}) },
     flags,
     role: role ? { winner: role.winner, coCandidate: role.coCandidate, confTotal: conf, confBand: band } : null,
     domain,
     journeys,
     thinking: fp ? buildThinking({ fp, radar }) : null,
     startingPoint: fp ? startingPoint(fp) : null,
+    flow,
   };
 }
