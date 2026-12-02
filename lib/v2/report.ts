@@ -47,7 +47,7 @@ const DECISION_LINES: Record<string, string> = {
 const STRUCTURE_LINES: Record<string, string> = {
   "Clearly Structured": "You work best with a clear frame and visible milestones.",
   "Lean Structured": "You like a frame, and you'll leave it when the room calls for it.",
-  "Clearly Open-ended": "Give you the goal, not the steps — you'll find the way.",
+  "Clearly Open-ended": "Give you the goal, not the steps. You'll find the way.",
   "Lean Open-ended": "You'd rather define the path than follow one.",
   Balanced: "You can run with a plan or without one; the work decides.",
 };
@@ -159,14 +159,14 @@ export function buildReportV2(input: {
   const family = ["c", "d"].includes(answers.E3?.[0] ?? "");
   const roleLabel = role ? ROLE_LABELS[role.winner] : "your top field";
   const counselling = moreSignal
-    ? "A 1:1 counselling session to plan your first real exposure — that will tell us more than this result can."
+    ? "A 1:1 counselling session to plan your first real exposure. That will tell us more than this result can."
     : `A 1:1 session on ${roleLabel}${role?.coCandidate ? ` vs ${ROLE_LABELS[role.coCandidate]}` : ""} pathways${family ? ", with your family in the room" : ""}.`;
   const exposure = answers.F1?.[0] === "a" || answers.F1?.[0] === "b"
     ? `One real project or internship in ${roleLabel.toLowerCase()} before the term ends.`
-    : `One deeper project in ${roleLabel.toLowerCase()} — you have exposure; now aim it.`;
+    : `One deeper project in ${roleLabel.toLowerCase()}. You have exposure; now aim it.`;
   const conversation = answers.F2?.[0] === "a" || answers.F2?.[0] === "b"
     ? `One conversation with a working ${roleLabel.toLowerCase()} professional before month-end.`
-    : `Keep the conversations going — ask the next one what they'd study today.`;
+    : `Keep the conversations going. Ask the next one what they'd study today.`;
 
   let abroad: string | undefined;
   const f4 = answers.F4?.[0];

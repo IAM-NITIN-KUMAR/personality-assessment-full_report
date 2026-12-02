@@ -838,7 +838,7 @@ function rowsOf(report: ReportV2, size: number): { opening: Row[]; closing: Row[
         <Text style={s.h1}>YOUR PERSONAL PATHWAY INSIGHT</Text>
         <Text style={s.eyebrow}>{eyebrow}</Text>
         <Text style={s.leadPara}>
-          This is you — decoded. Your answers reveal your natural strengths, what drives you, and the paths that
+          This is you, decoded. Your answers reveal your natural strengths, what drives you, and the paths that
           will help you thrive.
         </Text>
       </View>
@@ -1040,7 +1040,7 @@ function rowsOf(report: ReportV2, size: number): { opening: Row[]; closing: Row[
   } else {
     add(opening, "WHAT HAPPENS NEXT", [
       <View key="next" style={s.fallbackBox}>
-        <Text style={s.fallbackText}>No percentages today — they wouldn&apos;t be honest. The fastest way forward is below.</Text>
+        <Text style={s.fallbackText}>No percentages today. They wouldn&apos;t be honest. The fastest way forward is below.</Text>
       </View>,
     ]);
   }
@@ -1210,7 +1210,7 @@ export default function ReportPdfV2({ report, scale = 1, sizes, spread = false, 
   }
 
   return (
-    <Document title={`${report.header.assessmentName} — ${report.header.name}`}>
+    <Document title={`${report.header.assessmentName}: ${report.header.name}`}>
       {report.thinking || report.flow ? (
         // With the Your Flow or First Principles page the report keeps separate parts, those pages in the middle.
         <>

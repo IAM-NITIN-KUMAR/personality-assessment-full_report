@@ -504,7 +504,7 @@ export default function ReportViewV2({ report, onSaveConclusions }: {
             </h1>
             <div className="text-[15px] font-extrabold text-electric tracking-wider uppercase font-mono">{eyebrow}</div>
             <p className="text-[14px] sm:text-[15px] leading-relaxed text-ink-500 max-w-md">
-              This is you — decoded. Your answers reveal your natural strengths, what drives you, and the paths
+              This is you, decoded. Your answers reveal your natural strengths, what drives you, and the paths
               that will help you thrive.
             </p>
           </div>
@@ -769,7 +769,7 @@ export default function ReportViewV2({ report, onSaveConclusions }: {
             <SectionHeader icon={Sparkles}>WHAT HAPPENS NEXT</SectionHeader>
             <div className="rounded-[18px] p-5 sm:p-6 border border-line bg-surface-subtle/40">
               <p className="text-[14.5px] leading-relaxed text-ink-600">
-                No percentages today — they wouldn&apos;t be honest. The fastest way forward is below.
+                No percentages today. They wouldn&apos;t be honest. The fastest way forward is below.
               </p>
             </div>
           </section>

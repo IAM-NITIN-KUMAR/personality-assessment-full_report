@@ -407,7 +407,7 @@ function buildDrivers(args: {
 
   const passionDriver =
     context.dream && context.dream.trim().length > 4
-      ? `Your own words — "${truncate(context.dream, 80)}" — point to a deep pull toward `
+      ? `Your own words, "${truncate(context.dream, 80)}", point to a deep pull toward `
       : "Your answers point to a pull toward ";
 
   return [
@@ -415,7 +415,7 @@ function buildDrivers(args: {
       key: "core_strength",
       category: "CORE STRENGTH",
       label: topPole,
-      description: `Your strongest reading is on ${topMeta?.label.toLowerCase() ?? "the balanced middle"}. This is the muscle that does the most work for you in study and in work — protect it.`,
+      description: `Your strongest reading is on ${topMeta?.label.toLowerCase() ?? "the balanced middle"}. This is the muscle that does the most work for you in study and in work. Protect it.`,
     },
     {
       key: "pull",
@@ -439,7 +439,7 @@ function buildDrivers(args: {
       key: "why_you_show_up",
       category: "WHY YOU SHOW UP",
       label: properCase(coreMotivation),
-      description: `Without prompting, what you reach for is ${coreMotivation}. Pick environments that protect this — trade them only when it's worth it.`,
+      description: `Without prompting, what you reach for is ${coreMotivation}. Pick environments that protect this. Trade them only when it's worth it.`,
     },
   ];
 }
@@ -471,33 +471,33 @@ function buildFutureDay(args: {
   // preference for honest, low-drama prose.
   const opener =
     name === "builder" || name === "maverick"
-      ? "It's five years from now. You're up earlier than you'd planned — there's an idea you wanted to sketch before the day made other claims on it."
+      ? "It's five years from now. You're up earlier than you'd planned. There's an idea you wanted to sketch before the day made other claims on it."
       : name === "strategist" || name === "anchor"
       ? "It's five years from now. The morning has a rhythm you trust: same coffee, same notebook, the same first hour of decisions made quietly before anyone needs you."
       : name === "connector" || name === "explorer"
-      ? "It's five years from now. The first three messages of the day are waiting — collaborators in different time zones, a thread you started yesterday that grew while you were asleep."
+      ? "It's five years from now. The first three messages of the day are waiting: collaborators in different time zones, a thread you started yesterday that grew while you were asleep."
       : "It's five years from now. The morning is yours before the day gets loud. Whatever that hour looks like, it's the part that's been earning the rest.";
 
   const mid =
     profile.discipline === "tech_cs" || profile.discipline === "tech_engg"
-      ? `By eleven you're inside the work — a PR review, a stuck function, a model that finally fits. The people around you are good. The craft is the point.`
+      ? `By eleven you're inside the work: a PR review, a stuck function, a model that finally fits. The people around you are good. The craft is the point.`
       : profile.discipline === "business" || profile.discipline === "commerce" || profile.discipline === "economics"
-      ? `By eleven the room is full — a small group making a real decision. Money moves. Someone's plan shifts. The people around you are the kind who think before they speak.`
+      ? `By eleven the room is full: a small group making a real decision. Money moves. Someone's plan shifts. The people around you are the kind who think before they speak.`
       : profile.discipline === "psychology"
-      ? `By eleven you're listening — to a client, a colleague, a case file. The work is quiet from the outside; what's underneath it is anything but. The people around you take it seriously.`
+      ? `By eleven you're listening: to a client, a colleague, a case file. The work is quiet from the outside; what's underneath it is anything but. The people around you take it seriously.`
       : profile.discipline === "law"
-      ? `By eleven you're translating mess into something a system can act on — a clause, a brief, a question that needed to be asked the right way. The people around you respect craft.`
+      ? `By eleven you're translating mess into something a system can act on: a clause, a brief, a question that needed to be asked the right way. The people around you respect craft.`
       : profile.discipline === "media" || profile.discipline === "design_arch"
       ? `By eleven you're making something. The first draft is rough; the second is closer. The people around you are the kind who push the work and protect it.`
       : profile.discipline === "hospitality"
-      ? `By eleven the team has moved into rhythm — service points covered, the day's tensions visible early. You see them before anyone else does. That's why the place runs.`
+      ? `By eleven the team has moved into rhythm: service points covered, the day's tensions visible early. You see them before anyone else does. That's why the place runs.`
       : profile.discipline === "education"
       ? `By eleven you're in front of a room or one-on-one with a student. Something clicks for someone who'd been stuck. The people around you remember being on the other side of that.`
-      : `By eleven you're in the work that matters most — the kind that bends a small piece of the world if you do it right.`;
+      : `By eleven you're in the work that matters most: the kind that bends a small piece of the world if you do it right.`;
 
   const dreamThread =
     context.dream && context.dream.trim().length > 6
-      ? ` The thing you wrote down today — "${truncate(context.dream, 90)}" — turns out you weren't kidding. It's been quietly compounding the whole time.`
+      ? ` The thing you wrote down today, "${truncate(context.dream, 90)}", turns out you weren't kidding. It's been quietly compounding the whole time.`
       : "";
 
   const closing = `By evening you stop. The day was spent on ${theme}, and you've earned a clean ending to it.${dreamThread}`;
@@ -1101,7 +1101,7 @@ function buildParentLetter(args: {
   } else if (context.familyTag.includes("locked")) {
     familyParagraph = `Since ${firstName} is currently figuring this out solo, they will benefit greatly from your family's active support and guidance as we begin to narrow down their options.`;
   } else {
-    familyParagraph = `A Secure Steps counsellor will sit with the three of you — student, family, us — to translate this report into a real shortlist of colleges.`;
+    familyParagraph = `A Secure Steps counsellor will sit with the three of you (student, family, us) to translate this report into a real shortlist of colleges.`;
   }
 
   // Timeline comment
@@ -1122,13 +1122,13 @@ function buildParentLetter(args: {
   return {
     greeting: `To ${firstName}'s family,`,
     paragraphs: [
-      `Before anything else — ${firstName} sat through 25 honest reflective questions to produce this. They didn't rate themselves on a 1-to-5 scale. They picked what they'd actually do. The reading you're holding is built on those answers.`,
+      `Before anything else: ${firstName} sat through 25 honest reflective questions to produce this. They didn't rate themselves on a 1-to-5 scale. They picked what they'd actually do. The reading you're holding is built on those answers.`,
       `Across the responses, one pattern came through clearly: ${firstName} reads as ${archetype.name}. ${archetype.tagline} In day-to-day terms, that means ${archetype.description.toLowerCase()}${context.dream && context.dream.trim().length > 6 ? ` This aligns well with their stated goal: "${context.dream.trim()}".` : ""}`,
       top
-        ? `The course that maps best onto this pattern is ${top.title} (${top.match}% alignment)${top2 ? `, with ${top2.title} (${top2.match}%) as a strong second look` : ""}. These options have been mapped to their preferences for ${regionText}, keeping in mind ${budgetText}. We didn't pick these from a brochure — they're the highest-scoring matches across our catalogue when run against the way ${firstName} actually responded.`
+        ? `The course that maps best onto this pattern is ${top.title} (${top.match}% alignment)${top2 ? `, with ${top2.title} (${top2.match}%) as a strong second look` : ""}. These options have been mapped to their preferences for ${regionText}, keeping in mind ${budgetText}. We didn't pick these from a brochure. They're the highest-scoring matches across our catalogue when run against the way ${firstName} actually responded.`
         : `Several courses align well; we'll walk you through them in the conversation that follows.`,
       `${familyParagraph}${timelineComment} ${alumniText}`,
-      `Two things to keep in mind. First: ${firstName} isn't undecided. The pattern is real. Second: the highest-scoring degree on paper is rarely the right one for every family — fit is multi-axis, and that's what the next conversation is for.`,
+      `Two things to keep in mind. First: ${firstName} isn't undecided. The pattern is real. Second: the highest-scoring degree on paper is rarely the right one for every family. Fit is multi-axis, and that's what the next conversation is for.`,
     ],
     signoff: "With care,\nThe Secure Steps team",
   };
@@ -1304,7 +1304,7 @@ function buildWorkAptitudes(
       key: "orderly_efficient",
       label: "Orderly & efficient",
       detail:
-        "I am methodical, logical and orderly. I prefer structure to ambiguity. I'm at home with paper-based or process-based work — accounting, record-keeping, operations — and dislike routines being upset.",
+        "I am methodical, logical and orderly. I prefer structure to ambiguity. I'm at home with paper-based or process-based work (accounting, record-keeping, operations) and dislike routines being upset.",
       score: clamp01_100(50 + s.structure * 0.5 + s.decision_style * 0.4 - s.risk * 0.15),
     },
     {
@@ -1329,24 +1329,24 @@ function buildWorkAptitudes(
 function buildEnvironmentFit(s: Record<Dimension, number>): EnvironmentFit[] {
   type Item = { key: string; description: string; raw: number };
   const items: Item[] = [
-    { key: "independence", description: "Opportunity to act independently — controlling courses of action, policies, and resources without close supervision.", raw: s.drive + s.decision_style / 2 - s.social / 3 },
+    { key: "independence", description: "Opportunity to act independently: controlling courses of action, policies, and resources without close supervision.", raw: s.drive + s.decision_style / 2 - s.social / 3 },
     { key: "win_win_negotiation", description: "Need to influence and negotiate win-win outcomes rather than exercise formal authority.", raw: s.social + s.energy / 2 - s.decision_style / 3 },
     { key: "steady_pace", description: "Steady pace where getting things right matters more than meeting tight deadlines.", raw: s.structure - s.drive / 3 - s.risk / 3 },
     { key: "public_recognition", description: "Significant public recognition and visibility for personal achievement.", raw: s.energy + s.drive / 2 - s.social / 3 },
     { key: "creativity_innovation", description: "Creativity, imagination and abstract thinking are encouraged with little need to follow a pre-built format.", raw: s.risk - s.structure / 2 + s.drive / 3 },
     { key: "business_opportunity", description: "Drive and ability to identify business opportunities are valued; emphasis on ambition and commercial outcomes.", raw: s.drive + s.risk / 2 - s.social / 4 },
     { key: "factual_research", description: "Strong focus on thoroughly researching and recording factual data with very little tolerance for error.", raw: s.structure + s.decision_style / 2 - s.risk / 3 },
-    { key: "artistic_creative_work", description: "Considerable opportunity to engage in creative work — visual, written, conceptual.", raw: s.risk + s.drive / 4 - s.structure / 3 },
+    { key: "artistic_creative_work", description: "Considerable opportunity to engage in creative work: visual, written, conceptual.", raw: s.risk + s.drive / 4 - s.structure / 3 },
     { key: "self_sufficient_workload", description: "People are encouraged to be self-sufficient and own their workload and productivity.", raw: s.drive + s.decision_style / 3 - s.social / 3 },
     { key: "high_pressure_determination", description: "People are rewarded for performance and determination despite difficult conditions, opposition or setbacks.", raw: s.drive + s.risk / 2 + s.structure / 3 },
     { key: "networking", description: "Effective networking is key to success; many opportunities for new contacts and relationship-building.", raw: s.energy + s.social / 2 },
-    { key: "public_speaking", description: "Frequent opportunities to speak publicly — presentations, motivating, persuading.", raw: s.energy + s.social / 3 + s.drive / 4 },
+    { key: "public_speaking", description: "Frequent opportunities to speak publicly: presentations, motivating, persuading.", raw: s.energy + s.social / 3 + s.drive / 4 },
     { key: "dynamic_atmosphere", description: "Dynamic, fast-paced atmosphere where people take initiative and make things happen.", raw: s.drive + s.risk / 2 + s.energy / 2 },
     { key: "low_structure", description: "Little requirement to work in a highly structured way, or to comply with strict rules and procedures.", raw: s.risk - s.structure },
     { key: "strategic_thinking", description: "Strategic thinking is highly valued; clear vision for the future is seen as important.", raw: s.decision_style + s.drive / 2 + s.structure / 4 },
     { key: "predictable_routine", description: "Work routine and duties are largely predictable and stable over long periods.", raw: s.structure - s.risk - s.drive / 3 },
-    { key: "helping_others", description: "Direct opportunity to help other people — individually or in small groups — and develop close relationships.", raw: s.social + s.energy / 4 },
-    { key: "competitive_winlose", description: "Need to be challenging, forceful, ambitious and tough-minded — clear win-and-lose outcomes.", raw: s.drive + s.risk / 2 - s.social / 3 },
+    { key: "helping_others", description: "Direct opportunity to help other people (individually or in small groups) and develop close relationships.", raw: s.social + s.energy / 4 },
+    { key: "competitive_winlose", description: "Need to be challenging, forceful, ambitious and tough-minded: clear win-and-lose outcomes.", raw: s.drive + s.risk / 2 - s.social / 3 },
   ];
   return items.map((it) => ({ 
     key: it.key, 
@@ -1481,7 +1481,7 @@ function dimensionSentence(d: Dimension, v: number): string {
   const intensity = Math.abs(v);
   const pole = v >= 0 ? meta.high : meta.low;
   const opp = v >= 0 ? meta.low : meta.high;
-  if (intensity < 15) return `Genuinely flexible on ${meta.label.toLowerCase()} — you can play either side without much friction.`;
+  if (intensity < 15) return `Genuinely flexible on ${meta.label.toLowerCase()}. You can play either side without much friction.`;
   if (intensity < 40) return `Lean ${pole.toLowerCase()}, but not all the way. You'll borrow from ${opp.toLowerCase()} when the room calls for it.`;
   if (intensity < 70) return `Clearly ${pole.toLowerCase()}. This is a real preference, not a mood.`;
   return `Strongly ${pole.toLowerCase()}. People who work with you will feel this within an hour.`;
@@ -1514,7 +1514,7 @@ function routeClusters(
     },
     {
       name: "Systems / Backend Architect",
-      why: "Deliberate decisions and structural taste — wasted on UI work.",
+      why: "Deliberate decisions and structural taste, wasted on UI work.",
       fit: clamp((50 + s.decision_style * 0.4 + s.structure * 0.4) * e),
     },
     {
@@ -1553,7 +1553,7 @@ function extractNiches(
   const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
 
   const niches = [
-    { name: "Developer tooling", tag: "DEVTOOLS", why: "Engineers who build for engineers — leverage compounds.", fit: clamp((52 + s.structure * 0.3 + s.drive * 0.3) * e) },
+    { name: "Developer tooling", tag: "DEVTOOLS", why: "Engineers who build for engineers. Leverage compounds.", fit: clamp((52 + s.structure * 0.3 + s.drive * 0.3) * e) },
     { name: "Distributed systems", tag: "DISTSYS", why: "Hard problems, slow feedback, structural taste rewarded.", fit: clamp((50 + s.structure * 0.4 + s.decision_style * 0.3) * e) },
     { name: "ML / applied research", tag: "ML", why: "Sit with a problem that won't yield in a sprint.", fit: clamp((50 + s.structure * 0.25 + s.drive * 0.25 - s.energy * 0.1) * e) },
     { name: "Security / red team", tag: "SECURITY", why: "Adversarial mindset + patient depth.", fit: clamp((50 + s.risk * 0.3 + s.structure * 0.2 + s.decision_style * 0.2) * e) },
@@ -1561,7 +1561,7 @@ function extractNiches(
     { name: "Game / simulation", tag: "GAME", why: "Systems thinking + creative drive in one stack.", fit: clamp((50 + s.drive * 0.35 + s.structure * 0.2 + s.risk * 0.15) * e) },
     { name: "Data engineering", tag: "DATAENG", why: "Pipelines, plumbing, reliability under load.", fit: clamp((50 + s.structure * 0.45 + s.decision_style * 0.2) * e) },
     { name: "Platform / infra", tag: "PLATFORM", why: "Quietly foundational; recognition is delayed.", fit: clamp((50 + s.structure * 0.3 - s.energy * 0.1 + s.drive * 0.2) * e) },
-    { name: "Robotics / hardware", tag: "ROBOTICS", why: "Atoms and bits — patience for both.", fit: clamp((50 + s.structure * 0.25 + s.risk * 0.2 + s.drive * 0.2) * e) },
+    { name: "Robotics / hardware", tag: "ROBOTICS", why: "Atoms and bits: patience for both.", fit: clamp((50 + s.structure * 0.25 + s.risk * 0.2 + s.drive * 0.2) * e) },
     { name: "Indie / solo product", tag: "INDIE", why: "Total ownership, no committee, modest scale.", fit: clamp((50 + s.risk * 0.4 + s.drive * 0.3 - s.social * 0.2) * e) },
   ];
   return niches.sort((a, b) => b.fit - a.fit).slice(0, 6);
@@ -1953,7 +1953,7 @@ function learningModeLabel(s: Record<Dimension, number>): string {
 function learningModeDetail(s: Record<Dimension, number>): string {
   if (s.drive > 30 && s.risk > 20) return "You learn fastest by attempting, breaking, and patching. Tutorials lose your attention quickly.";
   if (s.decision_style > 30) return "You consume the manual end-to-end before touching the keyboard. Foundations stick because you laid them.";
-  if (s.social > 30) return "You learn through conversation — peer review, pair work, mentor walks. The room is your textbook.";
+  if (s.social > 30) return "You learn through conversation: peer review, pair work, mentor walks. The room is your textbook.";
   return "You absorb by watching others do it first. Best when you can shadow before performing.";
 }
 
@@ -1972,9 +1972,9 @@ function hiddenTalent(s: Record<Dimension, number>): { label: string; detail: st
   // Look for non-obvious cross-dim combos.
   if (s.structure > 30 && s.risk > 30) return { label: "Disciplined Risk-taker", detail: "Rare combo: you take big swings inside a clear frame. Most risk-takers are chaotic; most planners are timid. You're neither." };
   if (s.energy < -30 && s.social > 30) return { label: "Quiet Connector", detail: "You don't dominate rooms but people seek you out. Your relationships are deeper than your visibility suggests." };
-  if (s.decision_style > 30 && s.drive < -10) return { label: "Patient Architect", detail: "You think slowly and carefully — and the world rewards that less than it should. Find roles where depth, not speed, is the bottleneck." };
+  if (s.decision_style > 30 && s.drive < -10) return { label: "Patient Architect", detail: "You think slowly and carefully, and the world rewards that less than it should. Find roles where depth, not speed, is the bottleneck." };
   if (s.drive > 40 && s.social < -20) return { label: "Independent Engine", detail: "You don't need a team to push a thing forward. You'll out-produce people with twice your social bandwidth." };
-  return { label: "Adaptive Generalist", detail: "Your scores don't peak in one place — and that's a feature. You'll fit roles that need translators between specialist worlds." };
+  return { label: "Adaptive Generalist", detail: "Your scores don't peak in one place, and that's a feature. You'll fit roles that need translators between specialist worlds." };
 }
 
 // ─── Fit helpers ─────────────────────────────────────────────────────────────
@@ -2040,12 +2040,12 @@ function failureModeLabel(name: string, s: Record<Dimension, number>): string {
   return s.drive < 0 ? "Initiation" : "Closing things out";
 }
 function failureModeDetail(name: string, s: Record<Dimension, number>): string {
-  if (name.includes("Builder")) return "You ship — but the last 20% of polish, documentation, and stakeholder follow-through tends to lag. Track this; pair with a finisher.";
+  if (name.includes("Builder")) return "You ship, but the last 20% of polish, documentation, and stakeholder follow-through tends to lag. Track this; pair with a finisher.";
   if (name.includes("Strategist")) return "You can over-plan when you should ship. Set time-boxes on the analysis phase; trust that early action surfaces information no plan will.";
   if (name.includes("Connector")) return "Deep solo work suffers because you reflexively reach out. Schedule 'no-meeting' days; protect them like any other commitment.";
   if (name.includes("Maverick")) return "Process feels suffocating to you, but it'll be 60% of any real job. Pick environments where you can choose which structure to rebel against.";
   if (name.includes("Anchor")) return "You hold the ground while others get visible. Make peace with the fact that you'll need to advocate for yourself more than your peers do.";
-  if (name.includes("Explorer")) return "You get bored fast. Two-year commitments are where compounding happens — practice staying past the point of novelty.";
+  if (name.includes("Explorer")) return "You get bored fast. Two-year commitments are where compounding happens. Practice staying past the point of novelty.";
   return "Watch the gap between what you start and what you complete. Build a closing ritual into your week.";
 }
 
@@ -2098,10 +2098,10 @@ function familyLabel(c: ContextSummary): string {
   return "Unclear";
 }
 function familyDetail(c: ContextSummary): string {
-  if (c.familyTag.includes("locked")) return "You're not picking from open-ended options. Build the case using credible sources (data, alumni, salary outcomes) — emotion-driven appeals will not move the needle.";
+  if (c.familyTag.includes("locked")) return "You're not picking from open-ended options. Build the case using credible sources (data, alumni, salary outcomes). Emotion-driven appeals will not move the needle.";
   if (c.familyTag.includes("specific")) return "You'll need to demonstrate the alternative is at least equivalent on the metrics they care about (jobs, salary, prestige). Bring receipts to the conversation.";
   if (c.familyTag.includes("opinions")) return "Healthy frame. Lead with your reasoning, leave room for theirs. The conversation is real, not a battle.";
-  return "Total freedom is rare and double-edged — you'll need to provide your own constraints.";
+  return "Total freedom is rare and double-edged, so you'll need to provide your own constraints.";
 }
 function familyTone(c: ContextSummary): "positive" | "neutral" | "warning" {
   if (c.familyTag.includes("free")) return "positive";
@@ -2116,9 +2116,9 @@ function timelineLabel(c: ContextSummary): string {
   return "Open-ended";
 }
 function timelineDetail(c: ContextSummary): string {
-  if (c.timelineTag === "tl:now") return "6-month windows reward boldness and decisiveness — not exploration. Lock the shortlist this month; convert by month 3.";
+  if (c.timelineTag === "tl:now") return "6-month windows reward boldness and decisiveness, not exploration. Lock the shortlist this month; convert by month 3.";
   if (c.timelineTag === "tl:1y") return "You have time to be surgical. Use Q1 to explore, Q2 to shortlist, Q3 to apply with quality.";
-  if (c.timelineTag === "tl:2y") return "Long runway. Highest leverage now is depth — projects, recommendations, story — not list-building.";
+  if (c.timelineTag === "tl:2y") return "Long runway. Highest leverage now is depth (projects, recommendations, story), not list-building.";
   return "Use this season to gather signal rather than make commitments. Speak to alumni, do trial weeks, write a 1-pager.";
 }
 function timelineTone(c: ContextSummary): "positive" | "neutral" | "warning" {
@@ -2137,7 +2137,7 @@ function nextSteps(args: {
   return [
     {
       title: `Talk to a "${top?.name ?? "field"}" alum`,
-      detail: `Secure Steps will route you to one within a week — bring 3 specific questions about how they spend their day, not the resume version.`,
+      detail: `Secure Steps will route you to one within a week. Bring 3 specific questions about how they spend their day, not the resume version.`,
     },
     {
       title: args.engagement && args.engagement.score < 2
@@ -2145,7 +2145,7 @@ function nextSteps(args: {
         : "Build one project end-to-end",
       detail: args.engagement && args.engagement.score < 2
         ? "Your engagement signal is soft. Pick a 30-day, low-stakes experiment in your stated field before committing. We'll help scope it."
-        : "Pick a small, finishable project that actually ships to one user in 30 days. Resume credibility, but more importantly — proof for yourself.",
+        : "Pick a small, finishable project that actually ships to one user in 30 days. Resume credibility, but more importantly, proof for yourself.",
     },
     {
       title: args.context.familyTag.includes("locked") || args.context.familyTag.includes("specific")
@@ -2153,7 +2153,7 @@ function nextSteps(args: {
         : "Shortlist 8 colleges that match",
       detail: args.context.familyTag.includes("locked") || args.context.familyTag.includes("specific")
         ? "Build a one-pager: outcomes, alumni, salary, fit. Schedule the conversation; don't ambush. Bring an advisor if helpful."
-        : "Use the Routes role clusters above + your tier/budget/geo constraints. Your Secure Steps counsellor will validate — keep the list tight.",
+        : "Use the Routes role clusters above + your tier/budget/geo constraints. Your Secure Steps counsellor will validate. Keep the list tight.",
     },
   ];
 }
@@ -2161,7 +2161,7 @@ function nextSteps(args: {
 function growthEdgeSentence(d: Dimension, v: number): string {
   const meta = DIMENSION_LABELS[d];
   const opp = v >= 0 ? meta.low : meta.high;
-  return `You under-use "${opp.toLowerCase()}". Not a flaw — but environments that demand it will feel costlier than they should until you build the muscle.`;
+  return `You under-use "${opp.toLowerCase()}". Not a flaw, but environments that demand it will feel costlier than they should until you build the muscle.`;
 }
 
 function labelOf(d: Dimension, v: number): string {

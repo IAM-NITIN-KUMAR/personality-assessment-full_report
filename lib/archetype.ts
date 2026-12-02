@@ -70,7 +70,7 @@ const ARCHETYPES: ArchetypeDef[] = [
     tagline: "You'd rather ship at 80% than discuss at 100%.",
     match: (s) => s.drive + s.risk + Math.max(0, -s.structure),
     describe: () =>
-      "You're driven by output. Ideas don't feel real until you've made them. You move first and refine in public — which is rarer than people think and worth protecting.",
+      "You're driven by output. Ideas don't feel real until you've made them. You move first and refine in public, which is rarer than people think and worth protecting.",
   },
   {
     name: "The Strategist",
@@ -91,7 +91,7 @@ const ARCHETYPES: ArchetypeDef[] = [
     tagline: "Conventional paths bore you on purpose.",
     match: (s) => s.risk + Math.max(0, -s.structure) + Math.max(0, s.drive / 2),
     describe: () =>
-      "You're comfortable with ambiguity that most people find unbearable. You'd rather invent the path than walk one — which means the right environment matters more for you than for almost anyone else.",
+      "You're comfortable with ambiguity that most people find unbearable. You'd rather invent the path than walk one, which means the right environment matters more for you than for almost anyone else.",
   },
   {
     name: "The Anchor",
@@ -105,7 +105,7 @@ const ARCHETYPES: ArchetypeDef[] = [
     tagline: "You'd rather have ten interests than one identity.",
     match: (s) => Math.max(0, -s.structure) + s.drive + Math.max(0, s.energy / 2),
     describe: () =>
-      "You're curious in a way that doesn't fit a single major. The risk for you isn't picking wrong — it's picking too narrow. Your edge is breadth that eventually becomes depth in something you couldn't have predicted.",
+      "You're curious in a way that doesn't fit a single major. The risk for you isn't picking wrong. It's picking too narrow. Your edge is breadth that eventually becomes depth in something you couldn't have predicted.",
   },
 ];
 

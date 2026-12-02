@@ -777,7 +777,7 @@ export function ReportDocument({ data }: { data: ReportData }) {
 
   return (
     <Document
-      title={`Roots & Routes — ${data.profile.name}`}
+      title={`Roots & Routes: ${data.profile.name}`}
       author="Secure Steps"
       subject="Personality & career-fit assessment report"
     >
@@ -792,7 +792,7 @@ export function ReportDocument({ data }: { data: ReportData }) {
               <Text style={pdfStyles.insightTitle}>YOUR PERSONAL PATHWAY INSIGHT</Text>
               <Text style={pdfStyles.insightArchetype}>ARCHETYPE: {data.archetype.name.toUpperCase()}</Text>
               <Text style={pdfStyles.insightDesc}>
-                This is you — decoded. Your answers reveal your natural strengths, what drives you, and the paths that will help you thrive.
+                This is you, decoded. Your answers reveal your natural strengths, what drives you, and the paths that will help you thrive.
               </Text>
               <View style={pdfStyles.pdfIntroBox}>
                 <Text style={pdfStyles.pdfIntroText}>{pdfIntro}</Text>

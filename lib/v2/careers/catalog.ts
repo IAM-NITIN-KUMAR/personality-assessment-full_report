@@ -115,7 +115,7 @@ export const CATALOG: Record<RoleId, { domain: DomainId; dims: [RadarDim, RadarD
   build: {
     domain: "technology", dims: ["practical", "analytical"],
     careers: [
-      { name: "Software Engineer", whatLine: "Builds the thing that has to work on Friday.", nextStep: "Portfolio route — ship two real projects", nextStepNonNative: "MSc CS conversion, then portfolio" },
+      { name: "Software Engineer", whatLine: "Builds the thing that has to work on Friday.", nextStep: "Portfolio route: ship two real projects", nextStepNonNative: "MSc CS conversion, then portfolio" },
       { name: "Full-stack Developer", whatLine: "Owns the product from database to browser.", nextStep: "Portfolio route", nextStepNonNative: "MSc CS conversion, then portfolio" },
       { name: "Mobile Developer", whatLine: "Builds what people actually carry in their pocket.", nextStep: "Portfolio route", nextStepNonNative: "MSc CS conversion, then portfolio" },
     ],
@@ -123,8 +123,8 @@ export const CATALOG: Record<RoleId, { domain: DomainId; dims: [RadarDim, RadarD
   data: {
     domain: "technology", dims: ["analytical", "practical"],
     careers: [
-      { name: "Data Analyst", whatLine: "Turns messy numbers into the answer the room needs.", nextStep: "MSc Data Analytics", nextStepNonNative: "MSc Data Analytics — open to non-CS backgrounds" },
-      { name: "BI Analyst", whatLine: "Builds the dashboards decisions actually get made from.", nextStep: "MSc Business Analytics", nextStepNonNative: "MSc Business Analytics — open to non-CS backgrounds" },
+      { name: "Data Analyst", whatLine: "Turns messy numbers into the answer the room needs.", nextStep: "MSc Data Analytics", nextStepNonNative: "MSc Data Analytics: open to non-CS backgrounds" },
+      { name: "BI Analyst", whatLine: "Builds the dashboards decisions actually get made from.", nextStep: "MSc Business Analytics", nextStepNonNative: "MSc Business Analytics: open to non-CS backgrounds" },
       { name: "Data Scientist", whatLine: "Models that predict, not just describe.", nextStep: "MSc Data Science (maths needed)" },
     ],
   },

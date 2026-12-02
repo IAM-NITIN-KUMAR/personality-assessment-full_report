@@ -160,7 +160,7 @@ export default function ReportPage() {
 
   const handleEndSession = () => {
     const ok = confirm(
-      "End this session?\n\nMake sure you've downloaded your PDF — your answers will be cleared from this device.",
+      "End this session?\n\nMake sure you've downloaded your PDF. Your answers will be cleared from this device.",
     );
     if (!ok) return;
     router.push("/thank-you");

@@ -41,7 +41,7 @@ const DEGREE_WORD: Record<Degree, string> = {
 };
 
 export const UNIVERSAL_TIPS: string[] = [
-  "Get one real exposure this term — a project, an internship, or a shadow day in your top field.",
+  "Get one real exposure this term: a project, an internship, or a shadow day in your top field.",
   "Have one conversation with someone doing this job before month-end.",
 ];
 

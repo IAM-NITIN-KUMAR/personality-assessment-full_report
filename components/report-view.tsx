@@ -305,7 +305,7 @@ export function ReportView({ data }: { data: ReportData }) {
               Archetype: {data.archetype.name}
             </div>
             <p className="text-[14px] sm:text-[15px] leading-relaxed text-ink-500 max-w-md">
-              This is you — decoded. Your answers reveal your natural strengths, what drives you, and the paths that will help you thrive.
+              This is you, decoded. Your answers reveal your natural strengths, what drives you, and the paths that will help you thrive.
             </p>
             {introMessage}
           </div>

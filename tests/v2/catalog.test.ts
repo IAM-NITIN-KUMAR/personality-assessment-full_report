@@ -40,7 +40,7 @@ describe("career catalog", () => {
   });
 
   it("adapts next-step for non-native degrees (Build for commerce → conversion route)", () => {
-    expect(nextStepFor("build", 0, "engineering")).toBe("Portfolio route — ship two real projects");
+    expect(nextStepFor("build", 0, "engineering")).toBe("Portfolio route: ship two real projects");
     expect(nextStepFor("build", 0, "commerce")).toBe("MSc CS conversion, then portfolio");
     expect(nextStepFor("data", 0, "commerce")).toContain("open to");
   });

@@ -130,3 +130,22 @@ describe("report with the flow answers", () => {
     expect(r.cards?.map((c) => [c.career, c.fit])).toEqual(plain.cards?.map((c) => [c.career, c.fit]));
   });
 });
+
+describe("report copy", () => {
+  it("has no em dash in any line the student reads", () => {
+    const seen: string[] = [];
+    const walk = (v: unknown) => {
+      if (typeof v === "string") seen.push(v);
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === "object") Object.values(v).forEach(walk);
+    };
+    const eng = { ...ANANYA_ANSWERS, Q0: ["a" as const], C1: ["a" as const] };
+    for (const answers of [ANANYA_ANSWERS, eng, {}]) {
+      for (const flowAnswers of [ANANYA_FLOW, undefined]) {
+        walk(buildReportV2({ name: "Ananya", dateISO: "2026-12-02", answers, fp: ANANYA_FP, flowAnswers, discipline: "tech_cs", course: "btech_cse" }));
+      }
+    }
+    expect(seen.length).toBeGreaterThan(50);
+    expect(seen.filter((t) => t.includes("—"))).toEqual([]);
+  });
+});
