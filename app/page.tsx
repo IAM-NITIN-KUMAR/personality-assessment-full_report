@@ -121,7 +121,7 @@ function Header() {
         <div className="flex items-center gap-3">
           <Logo className="size-8 text-ink" />
           <div className="font-mono text-[13px] font-semibold tracking-wide uppercase">
-            Roots <span className="text-ink-300">/</span> Routes
+            Roots &amp; Routes
           </div>
         </div>
         <div className="mono-eyebrow text-ink-400">A smarter way to know you</div>
@@ -138,7 +138,7 @@ function Hero() {
         <span className="mono-eyebrow text-ink-700">PERSONALITY · CAREER FIT · ENGAGEMENT</span>
       </div>
       <h1 className="display-xl text-[42px] sm:text-[64px] md:text-[88px] text-ink mb-2">
-        ROOTS<span className="text-ink-300">/</span>ROUTES
+        ROOTS &amp; ROUTES
       </h1>
       <h2 className="display-md text-[20px] md:text-[22px] text-ink-500 mb-8">
         A scientifically rigorous self-assessment that students actually finish.

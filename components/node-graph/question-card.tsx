@@ -197,25 +197,15 @@ function ChoiceList({
   if (!question.options) return null;
   return (
     <div className="grid gap-2 sm:gap-3">
-      {question.options.map((o, i) => {
+      {question.options.map((o) => {
         const isSelected = selected.includes(o.id);
         return (
-          <motion.button
+          // A plain button: the options ride in with the card, and hover only changes colour. Lifting
+          // and growing them on hover moved each one out from under the pointer, so it flickered, and
+          // a per-option slide-in on top of the card's own slide made the list wobble as it settled.
+          <button
             key={o.id}
             type="button"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: 0.1 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{
-              y: -3,
-              scale: 1.02,
-              transition: {
-                type: "tween",
-                duration: 0.08,   // nearly instant
-                ease: "easeOut",
-              }
-              }}
-            whileTap={{ scale: 0.985 }}
             onClick={() => {
               if (multi) {
                 onChange(
@@ -226,7 +216,7 @@ function ChoiceList({
               }
             }}
             className={cn(
-              "group w-full text-left rounded-xl px-4 py-2.5 sm:px-5 sm:py-3.5 border transition-all flex items-center gap-2.5 sm:gap-3.5",
+              "group w-full text-left rounded-xl px-4 py-2.5 sm:px-5 sm:py-3.5 border transition-colors duration-150 flex items-center gap-2.5 sm:gap-3.5 active:bg-electric-tint",
               isSelected
                 ? "border-ink bg-ink text-white shadow-sm"
                 : "border-line bg-white hover:bg-electric-tint hover:border-electric-400 hover:shadow-lift text-ink",
@@ -234,25 +224,16 @@ function ChoiceList({
           >
             <span
               className={cn(
-                "shrink-0 size-6 sm:size-7 rounded-full border flex items-center justify-center transition-all",
+                "shrink-0 size-6 sm:size-7 rounded-full border flex items-center justify-center transition-colors duration-150",
                 isSelected
                   ? "bg-electric border-electric"
                   : "border-line group-hover:border-electric-400",
               )}
             >
-              {isSelected && (
-                <motion.span
-                  initial={{ scale: 0, rotate: -30 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: "spring", stiffness: 520, damping: 18 }}
-                  className="flex"
-                >
-                  <Check className="h-4 w-4 text-white" strokeWidth={3} />
-                </motion.span>
-              )}
+              {isSelected && <Check className="h-4 w-4 text-white" strokeWidth={3} />}
             </span>
             <span className="text-[14px] sm:text-[16px] md:text-[17px] leading-snug flex-1">{o.label}</span>
-          </motion.button>
+          </button>
         );
       })}
     </div>
